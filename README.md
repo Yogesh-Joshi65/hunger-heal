@@ -1,112 +1,182 @@
 # 🍽️ HungerHeal: Food Donation & Distribution Platform
 
-A modern, full-stack web application designed to bridge the gap between food surplus and food scarcity. **HungerHeal** provides a seamless platform for donors to donate excess food, which is then efficiently assigned to collection agents (receivers) for distribution to those in need.
+A full-stack web application designed to **bridge the gap between food surplus and food scarcity**.
+**HungerHeal** enables donors to list excess food, which is then assigned to agents for efficient collection and distribution.
+
+---
+
+## 📌 Overview
+
+HungerHeal is built as a **role-based system** with three primary actors:
+
+* 👩‍🍳 Donors → Provide food
+* 🚚 Agents → Collect & distribute
+* 🧑‍💼 Admin → Manage and assign tasks
+
+The system focuses on **efficient task assignment, real-time tracking, and usability**, making it scalable for real-world deployment.
 
 ---
 
 ## ✨ Key Features
 
-HungerHeal is built with a **role-based architecture** to serve different user needs effectively.
+### 👩‍🍳 Donor Features
 
-### 👩‍🍳 For Donors
-* **Easy Donation Process:** A user-friendly form to list food details, quantity, and pickup information.
-* **Interactive Map:** Select the exact pickup location using an interactive map powered by **Leaflet**.
-* **Image Uploads:** Provide a photo of the food for agents to view.
-* **Dynamic Dashboard:** View real-time stats on all donations.
-* **Track Donations:** Keep track of pending and previous donations in separate, organized views.
-* **Editable Profiles:** Manage personal information, including address for geocoding.
+* Simple and intuitive **food donation form**
+* 📍 **Location selection via interactive map (Leaflet)**
+* 🖼️ Upload food images for better visibility
+* 📊 Dashboard with donation insights
+* 📂 Track **pending and completed donations**
+* ✏️ Editable profile with geocoded address support
 
-### 🚚 For Agents (Receivers)
-* **Dynamic Dashboard:** Get a quick overview of pending and completed collections.
-* **Assigned Collections:** View a detailed list of all donations assigned for pickup.
-* **Donation Details:** Access complete donation information, including donor contact, address, and food photo, on a dedicated page.
-* **Status Updates:** Mark donations as "Collected" or "Rejected" with a single click.
+---
 
-### 🧑‍💼 Admin Panel (Manual Assignment)
-* **Donation Management:** Admins can view all incoming donation requests.
-* **Manual Assignment:** Donations can be manually assigned to available agents based on proximity or availability.
-* **Status Overview:** Track all donations across different statuses for transparency.
+### 🚚 Agent Features
+
+* 📊 Dashboard showing assigned and completed pickups
+* 📋 Detailed view of assigned donations
+* 📞 Access to donor contact and location
+* ✅ Update status: *Collected / Rejected*
+* 🖼️ View uploaded food images before pickup
+
+---
+
+### 🧑‍💼 Admin Features
+
+* Centralized view of all donation requests
+* 🧭 Manual assignment of tasks to agents
+* 📊 System-wide status tracking
+* Ensures efficient distribution workflow
 
 ---
 
 ## 🛠️ Tech Stack
 
-The project is built using a **modern MERN-like stack**, separated into frontend and backend.
-
 ### 🖥️ Frontend
-* **Framework:** React.js (with Vite)
-* **Styling:** Tailwind CSS
-* **UI Components:** Shadcn/ui
-* **Routing:** React Router DOM
-* **Animations:** Framer Motion
-* **Mapping:** React Leaflet
-* **API Calls:** Axios
+
+* React.js (Vite)
+* Tailwind CSS
+* Shadcn/ui
+* React Router DOM
+* Framer Motion
+* React Leaflet (Maps)
+* Axios
+
+---
 
 ### ⚙️ Backend
-* **Runtime:** Node.js
-* **Framework:** Express.js
-* **Database:** MongoDB (with Mongoose)
-* **Authentication:** JSON Web Tokens (JWT) & bcrypt.js
-* **File Uploads:** Multer
-* **Geocoding:** OpenCage Geocoding API
+
+* Node.js + Express.js
+* MongoDB (Mongoose)
+* JWT Authentication + bcrypt
+* Multer (File Uploads)
+* OpenCage Geocoding API
+
+---
+
+## 🏗️ System Design Highlights
+
+* **Role-based access control (RBAC)** for secure user flows
+* **RESTful APIs** for frontend-backend communication
+* **Geolocation-based data handling** for mapping and address resolution
+* **File handling pipeline** using Multer for image uploads
+* **Decoupled frontend and backend architecture** for scalability
+
+---
+
+## 🔄 Workflow
+
+```text
+Donor submits food → Stored in database → Admin assigns agent → Agent collects → Status updated
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+hungerheal/
+├── frontend/
+├── backend/
+├── README.md
+```
 
 ---
 
 ## 🚀 Getting Started
 
-Follow these steps to get a local copy of **HungerHeal** up and running.
-
 ### 📋 Prerequisites
-Before you begin, make sure you have:
-* Node.js and npm installed
-* A MongoDB Atlas account (or local MongoDB instance)
-* An API key from [OpenCage Geocoding](https://opencagedata.com/)
+
+* Node.js & npm
+* MongoDB Atlas (or local instance)
+* OpenCage API Key
 
 ---
 
-## ⚙️ Backend & Frontend Setup
+## ⚙️ Backend Setup
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/hungerheal.git
-cd hungerheal
-
-# ============================
-# BACKEND SETUP
-# ============================
-
-# Navigate to the backend folder
 cd backend
-
-# Install dependencies
 npm install
 
-# Create a .env file in the backend directory and add the following variables:
-# (You can create this manually or using echo commands)
+# Create .env
 echo "MONGO_URI=your_mongodb_connection_string" >> .env
 echo "JWT_SECRET=your_jwt_secret_key" >> .env
 echo "PORT=5000" >> .env
 echo "OPENCAGE_API_KEY=your_opencage_api_key" >> .env
 
-# Run the backend server
 npm run dev
+```
 
-# The backend will start on http://localhost:5000
+---
 
-# ============================
-# FRONTEND SETUP
-# ============================
+## ⚙️ Frontend Setup
 
-# Open a new terminal (keep backend running) and navigate to the project directory
-cd ../frontend
-
-# Install dependencies
+```bash
+cd frontend
 npm install
 
-# Create a .env file in the frontend directory and add:
+# Create .env
 echo "VITE_OPENCAGE_API_KEY=your_opencage_api_key" >> .env
 
-# Run the frontend development server
 npm run dev
+```
 
-# The frontend will start on http://localhost:5173
+---
+
+## 🌐 Running Application
+
+* Backend → http://localhost:5000
+* Frontend → http://localhost:5173
+
+---
+
+## 📈 Possible Improvements
+
+* Automated agent assignment (distance-based algorithm)
+* Notification system (SMS / Email)
+* Real-time updates using WebSockets
+* Rating system for donors and agents
+* Mobile app integration
+
+---
+
+## 🎯 Key Learnings
+
+* Designing **role-based systems**
+* Handling **real-time workflows and state transitions**
+* Integrating **maps and geolocation services**
+* Building **secure authentication systems**
+* Managing **file uploads and APIs at scale**
+
+---
+
+## 👨‍💻 Author
+
+**Yogesh Joshi**
+Backend | Systems | Full Stack
+
+---
+
+## ⭐ Support
+
+If you found this project useful, consider giving it a ⭐
